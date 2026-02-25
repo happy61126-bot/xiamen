@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>228廈門行 | 2026</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Config & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'minnan-red': '#8B3A3A', // 閩南紅磚色
+                        'ocean-blue': '#4A708B', // 廈門海藍
+                        'sand-bg': '#F9F7F2',    // 紙張質感底色
+                        'gold-accent': '#D4AF37' // 點綴金
+                    },
+                    fontFamily: {
+                        'serif': ['"Noto Serif TC"', 'serif'],
+                        'sans': ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F9F7F2;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Tab Transitions */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.open {
+            max-height: 1000px; /* Arbitrary large number */
+            transition: max-height 0.5s ease-in;
+        }
+        .rotate-icon {
+            transition: transform 0.3s;
+        }
+        .rotate-icon.rotate {
+            transform: rotate(180deg);
+        }
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px; 
+            background-color: #333; 
+            color: #fff; 
+            text-align: center; 
+            border-radius: 8px; 
+            padding: 16px; 
+            position: fixed; 
+            z-index: 100; 
+            left: 50%; 
+            bottom: 80px; 
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 90px;
+        }
+        /* Custom Modal */
+        #confirm-modal {
+            transition: opacity 0.3s ease;
+        }
+        #confirm-modal.hidden {
+            pointer-events: none;
+            opacity: 0;
+            display: flex; /* keep flex for layout, control visibility with opacity */
+        }
+        #confirm-modal:not(.hidden) {
+            pointer-events: auto;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 pb-24 md:max-w-md md:mx-auto md:shadow-2xl min-h-screen bg-sand-bg">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full md:max-w-md bg-minnan-red text-white z-50 shadow-md">
+        <div class="px-5 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="font-serif text-xl font-bold tracking-widest">228 廈門行</h1>
+                <p class="text-xs text-red-200 tracking-wider">山海花園 · 閩南風情</p>
+            </div>
+            <div class="text-right">
+                <div class="text-sm font-serif">2026</div>
+                <div class="text-xs text-red-200">Feb 26 - Mar 01</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="mt-20 px-4">
+
+        <!-- TAB 1: 行程表 (PLAN) -->
+        <section id="tab-plan" class="tab-content active">
+            
+            <!-- Day 1 -->
+            <div class="mb-4 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div onclick="toggleAccordion('day1')" class="p-4 flex justify-between items-center bg-white cursor-pointer border-l-4 border-minnan-red">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-minnan-red">Day 1. 金門啟程</h3>
+                        <p class="text-xs text-gray-500">2026/02/26 (四)</p>
+                    </div>
+                    <i id="icon-day1" class="fa-solid fa-chevron-down text-gray-400 rotate-icon"></i>
+                </div>
+                <div id="content-day1" class="accordion-content bg-gray-50">
+                    <div class="p-4 space-y-6 relative border-t border-gray-100">
+                        <!-- Items -->
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">17:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">松山國際機場 Check-in</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">19:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">飛往金門</h4>
+                                <div class="text-xs text-ocean-blue mt-1 font-medium"><i class="fa-solid fa-plane"></i> AE 1257</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">20:20</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">抵達金門出關</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">21:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">前往 里舍民宿</h4>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-taxi"></i> 機場接送(LINE:周)</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">21:30</div>
+                            <div class="flex-1 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">民宿休息 或 前往得月樓逛逛</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="mb-4 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div onclick="toggleAccordion('day2')" class="p-4 flex justify-between items-center bg-white cursor-pointer border-l-4 border-ocean-blue">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-ocean-blue">Day 2. 前進鼓浪嶼</h3>
+                        <p class="text-xs text-gray-500">2026/02/27 (五)</p>
+                    </div>
+                    <i id="icon-day2" class="fa-solid fa-chevron-down text-gray-400 rotate-icon"></i>
+                </div>
+                <div id="content-day2" class="accordion-content bg-gray-50">
+                    <div class="p-4 space-y-6 relative border-t border-gray-100">
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">06:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">起床盥洗</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">07:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">前往金門水頭碼頭</h4>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-person-walking"></i> 步行</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">07:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">水頭碼頭換票 & 買早餐</h4>
+                                <p class="text-xs text-minnan-red font-bold">記得吃暈船藥</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">08:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">搭船前往廈門</h4>
+                                <p class="text-xs text-gray-500">目的地：五通碼頭 (09:00 抵達)</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">10:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">前往飯店寄存行李(蔦島海景潮宿)</h4>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-taxi"></i> 打車前往</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">10:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">飯店 CHECK IN & 休息一下</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">10:45</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">前往鼓浪嶼</h4>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-taxi"></i> 打車前往東渡客運碼頭</div>
+                                <p class="text-xs text-gray-500">東渡客運碼頭 -> 三丘田碼頭(11:30船班)</p>
+                                <span class="inline-block mt-2 px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">世界文化遺產</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">12:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-green-600 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800 mb-2">遊覽 鼓浪嶼</h4>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm text-sm space-y-2">
+                                    <p class="text-gray-700 leading-relaxed"><strong class="text-ocean-blue"><i class="fa-solid fa-route"></i> 路線:</strong> 龍頭路小吃街→皓月園→大德記浴場→國際刻字藝術館→菽莊花園→日光岩→鼓浪石→番婆樓→八卦樓→管風琴博物館→最美轉角</p>
+                                    <p class="text-gray-700 leading-relaxed border-t border-gray-100 pt-2"><strong class="text-minnan-red"><i class="fa-solid fa-utensils"></i> 龍頭路小吃街美食:</strong> 林四喜·閩南家常菜、林錦記廈門菜、綠小皮泡芙、蛋滿灌、盧阿嬤手藝私房菜、葉氏麻滋、八婆婆燒仙草、蘇小糖、林氏海蠣煎</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">18:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">鼓浪嶼返程</h4>
+                                <p class="text-xs text-gray-500">三丘田碼頭 -> 輪渡碼頭</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">18:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">中山路步行街 & 八市</h4>
+                                <p class="text-xs text-gray-500 mb-2">逛吃行程</p>
+                                <div class="bg-red-50 p-3 rounded-lg border border-red-100 text-sm mb-3">
+                                    <p class="text-gray-700 leading-relaxed"><strong class="text-minnan-red"><i class="fa-solid fa-utensils"></i> 美食推薦:</strong> 八市阿杰五香、阿龍沙茶里肌肉、鍾麗君滿煎糕、友生風味小吃、陳佳甜品、楊小賢甜品、局口拌麵、林記老思雞蛋漢堡、森山燒仙草、黃金豆腐袋、豪香里肌肉串、思北余阿姨花生湯</p>
+                                </div>
+                                <a href="https://map.baidu.com/search/厦门八市" target="_blank" class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded hover:bg-red-200"><i class="fa-solid fa-map-location-dot"></i> 地圖導航</a>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">21:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">返回飯店</h4>
+                                <p class="text-xs text-gray-500">蔦島海景潮宿</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="mb-4 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div onclick="toggleAccordion('day3')" class="p-4 flex justify-between items-center bg-white cursor-pointer border-l-4 border-yellow-600">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-yellow-700">Day 3. 古寺與漫遊</h3>
+                        <p class="text-xs text-gray-500">2026/02/28 (六)</p>
+                    </div>
+                    <i id="icon-day3" class="fa-solid fa-chevron-down text-gray-400 rotate-icon"></i>
+                </div>
+                <div id="content-day3" class="accordion-content bg-gray-50">
+                    <div class="p-4 space-y-6 relative border-t border-gray-100">
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">08:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">起床盥洗 & 退房行李寄存</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">08:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-yellow-600 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">黃則和花生湯 吃早餐</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">彈性</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-yellow-600 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800 mb-2">廈門大學周邊 (依預約狀況)</h4>
+                                <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-100 text-sm space-y-3">
+                                    <div>
+                                        <strong class="text-yellow-800 block mb-1"><i class="fa-solid fa-sun"></i> 方案 A (預約到上午):</strong>
+                                        <span class="text-gray-600 block leading-relaxed">
+                                            早上 廈門大學 <i class="fa-solid fa-arrow-right text-xs mx-1 text-gray-400"></i> 
+                                            中午 沙坡尾 <i class="fa-solid fa-arrow-right text-xs mx-1 text-gray-400"></i> 
+                                            下午 南普陀寺
+                                        </span>
+                                    </div>
+                                    <div class="border-t border-yellow-200 pt-3">
+                                        <strong class="text-yellow-800 block mb-1"><i class="fa-solid fa-cloud-sun"></i> 方案 B (預約到下午):</strong>
+                                        <span class="text-gray-600 block leading-relaxed">
+                                            早上 南普陀寺 <i class="fa-solid fa-arrow-right text-xs mx-1 text-gray-400"></i> 
+                                            中午 沙坡尾 <i class="fa-solid fa-arrow-right text-xs mx-1 text-gray-400"></i> 
+                                            下午 廈門大學
+                                        </span>
+                                    </div>
+                                    <div class="border-t border-yellow-200 pt-3">
+                                        <strong class="text-yellow-800 block mb-1"><i class="fa-solid fa-store"></i> 方案 C (未預約到):</strong>
+                                        <span class="text-gray-600 block leading-relaxed">
+                                            早上 南普陀寺 <i class="fa-solid fa-arrow-right text-xs mx-1 text-gray-400"></i> 
+                                            中午 沙坡尾 <i class="fa-solid fa-arrow-right text-xs mx-1 text-gray-400"></i> 
+                                            下午 曾厝垵
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2 font-medium">※ 若有空檔可於鐘鼓索道前去【白城沙灘】走走</p>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm text-sm mt-3">
+                                    <p class="text-gray-700 leading-relaxed"><strong class="text-ocean-blue"><i class="fa-solid fa-shoe-prints"></i> 沙坡尾 City Walk:</strong> 沙坡尾藝術西區→TUUO打卡牆→彩虹牆→咖啡獅→百萬萬漢堡→舒芙蕾→茉莉奶白(廈門牆)→中古商店→三味酥屋(伴手禮)→圍霖糖水→一樹一葉(奶茶)→ENSEMBLE191→沙坡尾的查查斯→馬來沙嗲</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">16:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">鐘鼓索道排隊換票</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">17:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">鐘鼓索道</h4>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">18:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">回飯店拿行李</h4>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-taxi"></i> 打車</div>
+                            </div>
+                        </div>
+                         <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">19:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">前往洗浴中心</h4>
+                                <p class="text-xs text-gray-500">三谷里 閩南店</p>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-taxi"></i> 打車</div>
+                            </div>
+                        </div>
+                         <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">19:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-purple-500 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">洗浴中心 HAPPY</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4 -->
+            <div class="mb-4 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div onclick="toggleAccordion('day4')" class="p-4 flex justify-between items-center bg-white cursor-pointer border-l-4 border-gray-400">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-gray-600">Day 4. 賦歸</h3>
+                        <p class="text-xs text-gray-500">2026/03/01 (日)</p>
+                    </div>
+                    <i id="icon-day4" class="fa-solid fa-chevron-down text-gray-400 rotate-icon"></i>
+                </div>
+                <div id="content-day4" class="accordion-content bg-gray-50">
+                    <div class="p-4 space-y-6 relative border-t border-gray-100">
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">07:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">退房 & 早餐</h4>
+                            </div>
+                        </div>
+                         <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">08:30</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">前往 廈門五通碼頭</h4>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-taxi"></i> 打車</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">09:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-gray-300 rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">五通碼頭換票</h4>
+                                <p class="text-xs text-minnan-red font-bold">記得吃暈船藥</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">10:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">搭船回金門</h4>
+                                <p class="text-xs text-gray-500">目的地：水頭碼頭</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">11:00</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-minnan-red rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">前往 金門機場</h4>
+                                <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-taxi"></i> 接駁:(LINE:周)</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 text-right text-sm font-bold text-gray-500 pt-1">13:10</div>
+                            <div class="flex-1 pb-4 border-l border-gray-300 pl-4 relative">
+                                <div class="absolute -left-1.5 top-1.5 w-3 h-3 bg-ocean-blue rounded-full"></div>
+                                <h4 class="font-bold text-gray-800">飛往 松山機場</h4>
+                                <div class="text-xs text-ocean-blue mt-1 font-medium"><i class="fa-solid fa-plane"></i> AE1252</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 記帳 (WALLET) -->
+        <section id="tab-wallet" class="tab-content">
+            <div class="bg-white p-5 rounded-xl shadow-sm mb-6 border border-gray-100">
+                <h3 class="font-serif text-lg font-bold mb-4 text-minnan-red flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> <span id="form-title">新增支出</span>
+                </h3>
+                
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <input type="number" id="amount" placeholder="金額" class="w-full p-2 border rounded bg-gray-50 focus:outline-none focus:border-minnan-red">
+                    <select id="currency" class="w-full p-2 border rounded bg-gray-50" onchange="updateRateHint()">
+                        <option value="CNY">人民幣 (CNY)</option>
+                        <option value="TWD">新台幣 (TWD)</option>
+                    </select>
+                </div>
+                <div id="rate-hint" class="text-xs text-gray-500 mb-3 text-right">參考匯率: 1 CNY ≈ 4.5 TWD</div>
+
+                <input type="text" id="item-name" placeholder="項目 (如: 打車、午餐)" class="w-full p-2 border rounded bg-gray-50 mb-3 focus:outline-none focus:border-minnan-red">
+
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <select id="payer" class="w-full p-2 border rounded bg-gray-50">
+                        <option value="毓芸">毓芸 付款</option>
+                        <option value="俊安">俊安 付款</option>
+                    </select>
+                    <label class="w-full flex items-center justify-center p-2 border border-dashed border-gray-300 rounded cursor-pointer hover:bg-gray-50 text-gray-500 text-sm">
+                        <i class="fa-solid fa-camera mr-2"></i> 上傳照片
+                        <input type="file" id="expense-img" accept="image/*" class="hidden" capture="environment">
+                    </label>
+                </div>
+                
+                <div id="img-preview-container" class="hidden mb-3">
+                    <img id="img-preview" src="" class="h-20 w-auto rounded border">
+                </div>
+
+                <button id="btn-save" onclick="addExpense()" class="w-full bg-minnan-red text-white py-3 rounded-lg font-bold shadow hover:bg-red-800 transition">
+                    記帳
+                </button>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-4 bg-gray-50 border-b flex justify-between items-center">
+                    <h3 class="font-serif font-bold text-gray-700">支出紀錄</h3>
+                    <div class="text-sm">
+                        <span class="block text-gray-500">總計 (估算台幣)</span>
+                        <span class="font-bold text-minnan-red text-lg" id="total-twd">NT$ 0</span>
+                    </div>
+                </div>
+                <ul id="expense-list" class="divide-y divide-gray-100">
+                    <!-- JS generated list -->
+                </ul>
+                <div id="empty-state" class="p-8 text-center text-gray-400 hidden">
+                    <i class="fa-solid fa-receipt text-3xl mb-2"></i>
+                    <p>尚無記帳資料</p>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button onclick="clearExpenses()" class="text-xs text-gray-400 underline">清除所有紀錄</button>
+            </div>
+        </section>
+
+        <!-- TAB: 支出表 (STATS) - NEW SECTION -->
+        <section id="tab-stats" class="tab-content">
+            <div class="bg-white p-5 rounded-xl shadow-sm mb-6 border border-gray-100">
+                <h3 class="font-serif text-lg font-bold mb-4 text-minnan-red">
+                    <i class="fa-solid fa-chart-pie"></i> 費用結算
+                </h3>
+                <!-- Totals -->
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-gray-50 p-3 rounded-lg text-center">
+                        <div class="text-xs text-gray-500">俊安已付</div>
+                        <div class="font-bold text-gray-800 text-lg" id="stat-junan">NT$ 0</div>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-lg text-center">
+                        <div class="text-xs text-gray-500">毓芸已付</div>
+                        <div class="font-bold text-gray-800 text-lg" id="stat-yuyun">NT$ 0</div>
+                    </div>
+                </div>
+                <!-- Result -->
+                <div class="bg-minnan-red text-white p-4 rounded-lg text-center shadow-md mb-6">
+                    <div class="text-sm opacity-80 mb-1">結算結果</div>
+                    <div class="font-bold text-2xl" id="stat-result">目前平衡</div>
+                    <div class="text-xs opacity-80 mt-1">均分後應付金額</div>
+                </div>
+
+                <!-- Breakdown Lists -->
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-gray-700 border-b pb-2 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-user text-ocean-blue"></i> 俊安的支出
+                        </h4>
+                        <ul id="list-junan" class="text-sm space-y-2 text-gray-600 divide-y divide-gray-50">
+                            <!-- populated by js -->
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-700 border-b pb-2 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-user text-minnan-red"></i> 毓芸的支出
+                        </h4>
+                        <ul id="list-yuyun" class="text-sm space-y-2 text-gray-600 divide-y divide-gray-50">
+                             <!-- populated by js -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: 清單 (LISTS) -->
+        <section id="tab-lists" class="tab-content">
+            <!-- Checklist -->
+            <div class="bg-white p-5 rounded-xl shadow-sm mb-6 border border-gray-100">
+                <h3 class="font-serif text-lg font-bold mb-4 text-ocean-blue"><i class="fa-solid fa-suitcase-rolling"></i> 行前檢查清單</h3>
+                <div id="checklist-container" class="space-y-2">
+                    <!-- JS will populate -->
+                </div>
+            </div>
+
+            <!-- Memo -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 h-80 flex flex-col">
+                <h3 class="font-serif text-lg font-bold mb-2 text-yellow-700"><i class="fa-solid fa-pen-to-square"></i> 備忘錄</h3>
+                <p class="text-xs text-gray-400 mb-2">自動儲存，網址將自動轉換為連結</p>
+                <textarea id="memo-area" class="flex-1 w-full p-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-yellow-600 resize-none text-sm leading-relaxed" placeholder="輸入筆記、訂位代號..."></textarea>
+                <div id="memo-links" class="mt-2 text-xs text-blue-600 space-y-1 overflow-hidden"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: 資訊 (INFO) -->
+        <section id="tab-info" class="tab-content">
+            <div class="space-y-4">
+                <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-minnan-red">
+                    <h3 class="font-serif font-bold text-lg mb-2">緊急聯絡</h3>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <a href="tel:110" class="bg-gray-50 p-3 rounded-lg block">
+                            <div class="text-red-800 font-bold text-xl">110</div>
+                            <div class="text-xs text-gray-500">公安報警</div>
+                        </a>
+                        <a href="tel:120" class="bg-gray-50 p-3 rounded-lg block">
+                            <div class="text-red-800 font-bold text-xl">120</div>
+                            <div class="text-xs text-gray-500">急救中心</div>
+                        </a>
+                        <a href="tel:119" class="bg-gray-50 p-3 rounded-lg block">
+                            <div class="text-red-800 font-bold text-xl">119</div>
+                            <div class="text-xs text-gray-500">火警</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-ocean-blue">
+                    <h3 class="font-serif font-bold text-lg mb-2">天氣與提醒</h3>
+                    <a href="https://weather.com/zh-TW/weather/tenday/l/Xiamen+Fujian+China?canonicalCityId=6f7903823769c2889e315354972410a8d6729a6747b0a3454b56834571987593" target="_blank" class="flex items-center justify-between bg-blue-50 p-3 rounded-lg text-ocean-blue mb-3">
+                        <span><i class="fa-solid fa-cloud-sun"></i> 廈門天氣預報</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <ul class="list-disc pl-5 text-sm text-gray-600 space-y-2">
+                        <li><strong>證件：</strong>台胞證務必隨身攜帶，支付寶/微信綁定確認。</li>
+                        <li><strong>網路：</strong>漫遊或中港澳網卡需確認是否可翻牆 (Line/IG)。</li>
+                        <li><strong>穿著：</strong>2月底廈門氣溫約 10-18度，早晚溫差大，海邊風大建議帶防風外套。</li>
+                        <li><strong>電壓：</strong>大陸電壓220V，手機充電器通常通用，但吹風機需注意。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full md:max-w-md bg-white border-t border-gray-200 flex justify-around py-3 z-50 pb-safe">
+        <button onclick="switchTab('plan')" class="nav-btn active flex flex-col items-center text-gray-400 hover:text-minnan-red w-1/5">
+            <i class="fa-solid fa-map-location-dot text-xl mb-1"></i>
+            <span class="text-xs">行程</span>
+        </button>
+        <button onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center text-gray-400 hover:text-minnan-red w-1/5">
+            <i class="fa-solid fa-wallet text-xl mb-1"></i>
+            <span class="text-xs">記帳</span>
+        </button>
+        <!-- NEW BUTTON -->
+        <button onclick="switchTab('stats')" class="nav-btn flex flex-col items-center text-gray-400 hover:text-minnan-red w-1/5">
+            <i class="fa-solid fa-chart-pie text-xl mb-1"></i>
+            <span class="text-xs">支出表</span>
+        </button>
+        <button onclick="switchTab('lists')" class="nav-btn flex flex-col items-center text-gray-400 hover:text-minnan-red w-1/5">
+            <i class="fa-solid fa-list-check text-xl mb-1"></i>
+            <span class="text-xs">清單</span>
+        </button>
+        <button onclick="switchTab('info')" class="nav-btn flex flex-col items-center text-gray-400 hover:text-minnan-red w-1/5">
+            <i class="fa-solid fa-circle-info text-xl mb-1"></i>
+            <span class="text-xs">資訊</span>
+        </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast">已儲存</div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-3/4 max-w-sm shadow-2xl transform transition-all scale-100">
+            <h3 class="font-serif font-bold text-lg mb-2 text-gray-800">確認刪除</h3>
+            <p class="text-sm text-gray-600 mb-6">確定要刪除這筆支出紀錄嗎？此動作無法復原。</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2 bg-gray-100 text-gray-600 rounded-lg font-bold">取消</button>
+                <button onclick="confirmDelete()" class="flex-1 py-2 bg-minnan-red text-white rounded-lg font-bold shadow">確認刪除</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Init Default Data if empty
+            if (!localStorage.getItem('xiamen_expenses')) {
+                const defaultExpenses = [
+                    {id: 1700000000007, amount: 160, item: "鐘鼓索道", currency: "CNY", payer: "毓芸", date: "預設", hasImage: false},
+                    {id: 1700000000006, amount: 70, item: "鼓浪嶼船票", currency: "CNY", payer: "毓芸", date: "預設", hasImage: false},
+                    {id: 1700000000005, amount: 318, item: "廈門-金門船票", currency: "CNY", payer: "毓芸", date: "預設", hasImage: false},
+                    {id: 1700000000004, amount: 442, item: "廈門住宿 蔦島潮宿", currency: "CNY", payer: "毓芸", date: "預設", hasImage: false},
+                    {id: 1700000000003, amount: 356, item: "金門-廈門船票", currency: "CNY", payer: "毓芸", date: "預設", hasImage: false},
+                    {id: 1700000000002, amount: 782, item: "金門住宿 里舍民宿 訂金", currency: "TWD", payer: "毓芸", date: "預設", hasImage: false},
+                    {id: 1700000000001, amount: 9602, item: "台灣-金門來回機票", currency: "TWD", payer: "毓芸", date: "預設", hasImage: false}
+                ];
+                localStorage.setItem('xiamen_expenses', JSON.stringify(defaultExpenses));
+            }
+
+            loadExpenses();
+            loadChecklist();
+            loadMemo();
+        });
+
+        // --- UI Utils ---
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // --- Custom Modal Logic ---
+        let deleteTargetId = null;
+
+        function openConfirmModal(id) {
+            deleteTargetId = id;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            deleteTargetId = null;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+        }
+
+        function confirmDelete() {
+            if (deleteTargetId !== null) {
+                let expenses = JSON.parse(localStorage.getItem('xiamen_expenses')) || [];
+                expenses = expenses.filter(ex => ex.id !== deleteTargetId);
+                localStorage.setItem('xiamen_expenses', JSON.stringify(expenses));
+                
+                // If we were editing this specific item, cancel edit mode
+                if (currentEditingId === deleteTargetId) {
+                    currentEditingId = null;
+                    document.getElementById('btn-save').innerText = '記帳';
+                    document.getElementById('form-title').innerText = '新增支出';
+                    document.getElementById('amount').value = '';
+                    document.getElementById('item-name').value = '';
+                }
+
+                loadExpenses();
+                loadStats(); // Update stats as well
+                showToast('已刪除');
+                closeConfirmModal();
+            }
+        }
+
+        // --- Tabs Logic ---
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Show selected
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            // Update nav icons
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('text-minnan-red', 'font-bold');
+                el.classList.add('text-gray-400');
+            });
+            event.currentTarget.classList.remove('text-gray-400');
+            event.currentTarget.classList.add('text-minnan-red', 'font-bold');
+            
+            // New hook for stats
+            if(tabId === 'stats') loadStats();
+
+            window.scrollTo(0, 0);
+        }
+
+        // --- Accordion Logic ---
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (content.classList.contains('open')) {
+                content.style.maxHeight = "0";
+                content.classList.remove('open');
+                icon.classList.remove('rotate');
+            } else {
+                // Close others logic (optional - keeping it multiple open enabled)
+                content.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.add('rotate');
+            }
+        }
+
+        // --- Wallet Logic ---
+        const RATE_CNY_TWD = 4.5; 
+        let currentEditingId = null;
+
+        function updateRateHint() {
+            const curr = document.getElementById('currency').value;
+            const hint = document.getElementById('rate-hint');
+            if(curr === 'CNY') hint.innerText = `參考匯率: 1 CNY ≈ ${RATE_CNY_TWD} TWD`;
+            else hint.innerText = `目前選擇台幣記帳`;
+        }
+
+        // Image Preview
+        let currentImageBase64 = null;
+        document.getElementById('expense-img').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentImageBase64 = e.target.result;
+                    document.getElementById('img-preview').src = currentImageBase64;
+                    document.getElementById('img-preview-container').classList.remove('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function addExpense() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const item = document.getElementById('item-name').value;
+            const currency = document.getElementById('currency').value;
+            const payer = document.getElementById('payer').value;
+
+            if (!amount || !item) {
+                showToast('請輸入金額與項目');
+                return;
+            }
+
+            let expenses = JSON.parse(localStorage.getItem('xiamen_expenses')) || [];
+
+            if (currentEditingId) {
+                // Update existing
+                const index = expenses.findIndex(ex => ex.id === currentEditingId);
+                if (index > -1) {
+                    // Update fields
+                    expenses[index].amount = amount;
+                    expenses[index].item = item;
+                    expenses[index].currency = currency;
+                    expenses[index].payer = payer;
+                    // Only update image flag if new image selected
+                    if (currentImageBase64) {
+                         expenses[index].hasImage = true;
+                    }
+                    showToast('修改成功！');
+                }
+                
+                // Reset Edit Mode
+                currentEditingId = null;
+                document.getElementById('btn-save').innerText = '記帳';
+                document.getElementById('form-title').innerText = '新增支出';
+            } else {
+                // Create New
+                const expense = {
+                    id: Date.now(),
+                    amount,
+                    item,
+                    currency,
+                    payer,
+                    date: new Date().toLocaleDateString(undefined, {month:'numeric', day:'numeric'}),
+                    hasImage: !!currentImageBase64
+                };
+                expenses.unshift(expense);
+                showToast('記帳成功！');
+            }
+            
+            // Save & Reset
+            localStorage.setItem('xiamen_expenses', JSON.stringify(expenses));
+
+            document.getElementById('amount').value = '';
+            document.getElementById('item-name').value = '';
+            document.getElementById('img-preview-container').classList.add('hidden');
+            document.getElementById('expense-img').value = ''; 
+            currentImageBase64 = null;
+
+            loadExpenses();
+        }
+
+        function editExpense(id) {
+            // Logic to switch to Wallet tab if called from Stats tab
+            const walletTab = document.getElementById('tab-wallet');
+            if (!walletTab.classList.contains('active')) {
+                // Manually trigger switch
+                switchTab('wallet');
+            }
+
+            const expenses = JSON.parse(localStorage.getItem('xiamen_expenses')) || [];
+            const ex = expenses.find(x => x.id === id);
+            if (!ex) return;
+
+            // Populate Form
+            document.getElementById('amount').value = ex.amount;
+            document.getElementById('item-name').value = ex.item;
+            document.getElementById('currency').value = ex.currency;
+            document.getElementById('payer').value = ex.payer;
+            
+            updateRateHint();
+
+            // Set Edit Mode
+            currentEditingId = id;
+            document.getElementById('btn-save').innerText = '確認修改';
+            document.getElementById('form-title').innerText = '編輯模式';
+            
+            // Scroll to top of wallet tab
+            window.scrollTo(0, 0);
+            showToast('已載入資料');
+        }
+
+        // Updated: Removed confirm() and use openConfirmModal instead
+        function deleteExpense(id) {
+            openConfirmModal(id);
+        }
+
+        function loadExpenses() {
+            const list = document.getElementById('expense-list');
+            const emptyState = document.getElementById('empty-state');
+            const expenses = JSON.parse(localStorage.getItem('xiamen_expenses')) || [];
+            let totalTWD = 0;
+
+            if (expenses.length === 0) {
+                emptyState.classList.remove('hidden');
+                list.innerHTML = '';
+            } else {
+                emptyState.classList.add('hidden');
+                list.innerHTML = expenses.map(ex => {
+                    let convertedTWD = ex.currency === 'CNY' ? ex.amount * RATE_CNY_TWD : ex.amount;
+                    totalTWD += convertedTWD;
+
+                    return `
+                    <li class="p-4 flex justify-between items-start bg-white hover:bg-gray-50 transition border-b border-gray-50 last:border-0">
+                        <div class="flex items-center gap-3 mt-1">
+                            <div class="w-10 h-10 rounded-full ${ex.hasImage ? 'bg-blue-100 text-ocean-blue' : 'bg-gray-100 text-gray-500'} flex items-center justify-center">
+                                ${ex.hasImage ? '<i class="fa-solid fa-image"></i>' : '<i class="fa-solid fa-receipt"></i>'}
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-800">${ex.item}</div>
+                                <div class="text-xs text-gray-400">${ex.date} · ${ex.payer}</div>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col items-end">
+                            <div class="font-bold text-minnan-red text-lg">${ex.currency} ${ex.amount}</div>
+                            ${ex.currency === 'CNY' ? `<div class="text-xs text-gray-400 mb-2">≈ NT$ ${Math.round(convertedTWD)}</div>` : '<div class="mb-2"></div>'}
+                            
+                            <div class="flex gap-2">
+                                <button onclick="editExpense(${ex.id})" class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded hover:bg-gray-200 transition">
+                                    <i class="fa-solid fa-pen"></i> 修改
+                                </button>
+                                <button onclick="deleteExpense(${ex.id})" class="text-xs bg-red-50 text-red-400 px-3 py-1.5 rounded hover:bg-red-100 transition">
+                                    <i class="fa-solid fa-trash"></i> 刪除
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('total-twd').innerText = `NT$ ${Math.round(totalTWD).toLocaleString()}`;
+        }
+
+        function clearExpenses() {
+            // Using a simple window confirm for the "clear all" mostly for dev/debug speed, 
+            // but the user complained about single item delete. 
+            // We can leave this or upgrade it. Leaving for now to focus on the specific bug.
+            if(window.confirm('確定要清除所有記帳紀錄嗎？')) {
+                localStorage.removeItem('xiamen_expenses');
+                loadExpenses();
+                loadStats();
+                showToast('已清除所有紀錄');
+            }
+        }
+
+        // --- Stats Logic (UPDATED) ---
+        function loadStats() {
+            const expenses = JSON.parse(localStorage.getItem('xiamen_expenses')) || [];
+            let totalJunAn = 0;
+            let totalYuYun = 0;
+            
+            const listJunAn = document.getElementById('list-junan');
+            const listYuYun = document.getElementById('list-yuyun');
+            listJunAn.innerHTML = '';
+            listYuYun.innerHTML = '';
+
+            expenses.forEach(ex => {
+                const amountTWD = ex.currency === 'CNY' ? ex.amount * RATE_CNY_TWD : ex.amount;
+                
+                // Add Edit/Delete buttons to stats items too
+                const btnHtml = `
+                    <div class="flex gap-2 mt-1">
+                         <button onclick="editExpense(${ex.id})" class="text-xs text-blue-500 hover:underline">修改</button>
+                         <button onclick="deleteExpense(${ex.id})" class="text-xs text-red-400 hover:underline">刪除</button>
+                    </div>
+                `;
+
+                const li = document.createElement('li');
+                li.className = "py-3 border-b border-gray-50 last:border-0";
+                li.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-700">${ex.item}</span> 
+                        <span class="font-bold text-gray-800">${ex.currency} ${ex.amount}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-400">${ex.date}</span>
+                        <span class="text-xs text-gray-400">≈NT$${Math.round(amountTWD)}</span>
+                    </div>
+                    ${btnHtml}
+                `;
+
+                if (ex.payer === '俊安') {
+                    totalJunAn += amountTWD;
+                    listJunAn.appendChild(li);
+                } else if (ex.payer === '毓芸') {
+                    totalYuYun += amountTWD;
+                    listYuYun.appendChild(li);
+                }
+            });
+
+            // If empty
+            if(listJunAn.innerHTML === '') listJunAn.innerHTML = '<li class="py-2 text-gray-400 italic">無資料</li>';
+            if(listYuYun.innerHTML === '') listYuYun.innerHTML = '<li class="py-2 text-gray-400 italic">無資料</li>';
+
+            document.getElementById('stat-junan').innerText = `NT$ ${Math.round(totalJunAn).toLocaleString()}`;
+            document.getElementById('stat-yuyun').innerText = `NT$ ${Math.round(totalYuYun).toLocaleString()}`;
+
+            const diff = (totalJunAn - totalYuYun) / 2;
+            const resultEl = document.getElementById('stat-result');
+
+            if (expenses.length === 0) {
+                 resultEl.innerText = "目前平衡";
+            } else if (diff === 0) {
+                resultEl.innerText = "目前平衡";
+            } else if (diff > 0) {
+                // JunAn paid more, YuYun pays JunAn
+                resultEl.innerText = `毓芸 給 俊安 ${Math.round(diff).toLocaleString()} 元`;
+            } else {
+                // YuYun paid more, JunAn pays YuYun
+                resultEl.innerText = `俊安 給 毓芸 ${Math.round(Math.abs(diff)).toLocaleString()} 元`;
+            }
+        }
+
+        // --- Checklist Logic ---
+        const defaultChecklist = [
+            {id: 'c1', text: '台胞證 (效期內)', checked: false},
+            {id: 'c2', text: '護照 / 身分證', checked: false},
+            {id: 'c4', text: '漫遊開通 / 網卡', checked: false},
+            {id: 'c5', text: '行動電源 & 充電線', checked: false},
+            {id: 'c6', text: '個人藥品 (暈船藥)', checked: false},
+            {id: 'c7', text: '泳衣 (洗浴中心用)', checked: false},
+            {id: 'c8', text: '好走的鞋', checked: false},
+            {id: 'c9', text: '轉接頭', checked: false},
+            {id: 'c10', text: '雨傘', checked: false},
+            {id: 'c11', text: '化妝品', checked: false},
+            {id: 'c12', text: '洗漱用品', checked: false},
+            {id: 'c13', text: '2套衣服', checked: false},
+        ];
+
+        function loadChecklist() {
+            let saved = JSON.parse(localStorage.getItem('xiamen_checklist'));
+            if (!saved || saved.length === 0) saved = defaultChecklist;
+
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = saved.map(item => `
+                <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition select-none">
+                    <input type="checkbox" onchange="toggleCheck('${item.id}')" ${item.checked ? 'checked' : ''} class="w-5 h-5 text-minnan-red focus:ring-minnan-red rounded border-gray-300">
+                    <span class="ml-3 text-gray-700 ${item.checked ? 'line-through text-gray-400' : ''}">${item.text}</span>
+                </label>
+            `).join('');
+        }
+
+        function toggleCheck(id) {
+            let saved = JSON.parse(localStorage.getItem('xiamen_checklist')) || defaultChecklist;
+            const idx = saved.findIndex(x => x.id === id);
+            if (idx > -1) {
+                saved[idx].checked = !saved[idx].checked;
+                localStorage.setItem('xiamen_checklist', JSON.stringify(saved));
+                loadChecklist();
+            }
+        }
+
+        // --- Memo Logic ---
+        function loadMemo() {
+            const memo = localStorage.getItem('xiamen_memo') || '';
+            document.getElementById('memo-area').value = memo;
+            extractLinks(memo);
+        }
+
+        document.getElementById('memo-area').addEventListener('input', function(e) {
+            const val = e.target.value;
+            localStorage.setItem('xiamen_memo', val);
+            extractLinks(val);
+        });
+
+        function extractLinks(text) {
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const matches = text.match(urlRegex);
+            const container = document.getElementById('memo-links');
+            
+            if (matches) {
+                container.innerHTML = matches.map(url => 
+                    `<a href="${url}" target="_blank" class="block truncate hover:underline"><i class="fa-solid fa-link mr-1"></i> ${url}</a>`
+                ).join('');
+            } else {
+                container.innerHTML = '';
+            }
+        }
+    </script>
+</body>
+</html>
